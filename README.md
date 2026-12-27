@@ -1,54 +1,205 @@
 # Research Paper Intelligence System
 
-An end-to-end NLP pipeline that lets you **search, summarize, extract keywords from, and compare** research papers using natural language queries — powered by semantic search, transformer summarization, and an LLM agent that picks the right tool for the job.
+A Python project for searching and understanding a title-and-abstract corpus of machine-learning research papers. It uses Sentence Transformers for semantic embeddings, FAISS for similarity search, BART for summarisation, KeyBERT for keyphrase extraction, NER, and optional Groq-based grounded answers.
 
-## Overview
+The notebook remains the original exploratory demonstration. Reusable implementation lives under `src/`, tests under `tests/`, and a lightweight CLI provides preparation, retrieval, and optional answer commands.
 
-Digging through hundreds of research papers to find the relevant ones — and then actually reading them — doesn't scale. This project builds a full retrieval-augmented pipeline over a corpus of 15,000 ML papers from arXiv, then wraps it in a conversational LLM agent so you can just ask questions in plain English.
+## Problem and scope
 
-## Pipeline
+The project retrieves relevant arXiv paper abstracts and provides traceable metadata for the retrieved papers. It operates on title-and-abstract text from `CShorten/ML-ArXiv-Papers`; it does not ingest PDFs or full paper bodies.
 
-1. **Data loading & cleaning** — `CShorten/ML-ArXiv-Papers` dataset (title + abstract), deduplicated and cleaned
-2. **Semantic embeddings** — `all-MiniLM-L6-v2` (Sentence-Transformers) turns each paper into a 384-dim vector
-3. **Vector search** — FAISS inner-product index over L2-normalized embeddings for fast cosine-similarity retrieval
-4. **Summarization** — `facebook/bart-large-cnn` condenses retrieved abstracts, with summary length scaled to input length
-5. **Keyword extraction** — KeyBERT pulls representative keyphrases from any paper
-6. **Named entity recognition** — general-purpose NER pipeline extracts models, datasets, and institutions
-7. **LLM agent layer** — LangChain + Groq (Llama 3.1 8B) exposes search, summarization, and keyword tools as callable functions, so the agent decides which tool to use based on the query
+## Implemented features
 
-## Tech Stack
+- Deterministic cleaning and duplicate removal
+- Stable paper IDs derived from cleaned title and abstract
+- 384-dimensional `all-MiniLM-L6-v2` embeddings
+- Normalised `IndexFlatIP` cosine-similarity retrieval
+- Persistent embeddings, FAISS index, and compatibility manifest
+- Paper ID, title, abstract, and similarity score in retrieval results
+- BART summarisation and KeyBERT extraction in the original notebook
+- NER in the original notebook
+- LangChain tool definitions in the original notebook
+- Optional Groq answer generation with source context and citation instructions
+- Retrieval metrics and a documented metric-fixture file
 
-`sentence-transformers` · `faiss-cpu` · `transformers` · `keybert` · `langchain` · `langchain-groq` · `pandas` · `numpy`
+## Verification status
 
-## Example Queries
+- **Implemented and tested:** dataset loading, cleaning, stable IDs, FAISS persistence, real-corpus retrieval, grounded prompt construction, and mock error handling.
+- **Implemented and integration-tested locally:** KeyBERT and BART imports/execution, explicit NER execution, persisted-index reload, and 12 automated tests.
+- **Implemented but live-API unverified:** Groq answer generation; no `GROQ_API_KEY` was available during this audit.
+- **Present in the notebook:** LangChain tools and tool-calling agent setup; the notebook now uses `create_tool_calling_agent`, compatible with the declared LangChain 0.3.x environment.
 
-- *"Find the top 3 research papers on Vision Transformers and summarize them."*
-- *"Extract the top 5 keywords from: Deep Learning for Medical Image Reconstruction."*
-- *"Compare a paper about Vision Transformers with a paper about Convolutional Neural Networks."*
+## Technology choices
 
-## Setup
+| Technology | Role |
+|---|---|
+| Sentence Transformers | Generates 384-dimensional semantic embeddings |
+| FAISS | Exact inner-product search over normalised vectors |
+| Hugging Face datasets | Loads the source corpus |
+| BART | Generates local abstractive summaries in the notebook |
+| KeyBERT | Extracts keyphrases |
+| Transformers | Loads BART and the NER pipeline |
+| LangChain/Groq | Exposes tools and provides optional LLM answers |
 
-```bash
-pip install datasets sentence-transformers faiss-cpu keybert \
-    transformers==4.46.3 huggingface_hub==0.26.2 tokenizers==0.20.3 sentence-transformers==3.3.1 \
-    langchain langchain-community langchain-core langchain-huggingface langchain-groq
+## Architecture
+
+```mermaid
+flowchart LR
+    A[Hugging Face dataset] --> B[Document validation]
+    B --> C[Stable paper IDs and cleaned text]
+    C --> D[SentenceTransformer embeddings]
+    D --> E[Normalised FAISS index]
+    C --> F[Manifest and corpus fingerprint]
+    G[User query] --> H[Query embedding]
+    H --> E
+    E --> I[Ranked paper metadata]
+    I --> J[Context construction]
+    J --> K[Optional Groq answer]
+    K --> L[Cited answer or insufficient-context response]
 ```
 
-Set a `GROQ_API_KEY` environment variable (or Colab secret) to run the agent layer.
+## Repository structure
 
-```bash
-export GROQ_API_KEY=your_key_here
+```text
+Research_Paper_Intelligence_System_1.ipynb  Original notebook
+src/
+  config.py          Environment and model settings
+  data.py            Dataset loading and corpus fingerprint
+  documents.py       Cleaning, validation, and stable IDs
+  embeddings.py      SentenceTransformer wrapper
+  index.py           FAISS build, persistence, and cache validation
+  retrieval.py       Top-K semantic retrieval
+  llm.py             Grounded prompt and Groq retry handling
+  cli.py             Command-line entry point
+  evaluation.py      Precision, recall, MRR, and nDCG
+tests/               Deterministic unit tests
+data/                Evaluation fixture
+scripts/             Reproducible utilities
 ```
 
-Then run the notebook top to bottom — embeddings and the FAISS index are cached locally after the first run.
+## Supported environment
 
-## Possible Extensions
+Use Python 3.10, 3.11, or 3.12. Python 3.14 is not within the declared supported range.
+Python 3.12.10 was used for the verified setup below.
 
-- Swap in a domain-specific embedding model (e.g. SPECTER2) for better retrieval on scientific text
-- Move to an approximate FAISS index (IVF/HNSW) for larger corpora
-- Add metadata filtering (publication year, category)
-- Wrap the pipeline in a lightweight FastAPI service with a chat frontend
+```bash
+python -m venv .venv
+# Windows
+.venv\Scripts\activate
+# macOS/Linux
+# source .venv/bin/activate
+
+python -m pip install --upgrade pip
+python -m pip install -e ".[test]"
+```
+
+Copy the environment template:
+
+```bash
+cp .env.example .env
+```
+
+On Windows PowerShell:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Set `GROQ_API_KEY` only to use the optional LLM answer command. It is not needed for local preparation, retrieval, or tests.
+
+## Dataset and index
+
+The default source is `CShorten/ML-ArXiv-Papers`, using the first 15,000 training records. Cleaning removes missing titles or abstracts and duplicates with the same cleaned title and abstract-derived ID.
+
+The CLI writes:
+
+- `artifacts/paper_embeddings.npy`
+- `artifacts/paper_faiss.index`
+- `artifacts/index_manifest.json`
+
+The manifest validates embedding model, dimension, record count, index type, and corpus fingerprint. An incompatible cache is rebuilt rather than trusted.
+
+## CLI usage
+
+Prepare or rebuild the index:
+
+```bash
+research-papers prepare --sample-size 15000 --artifact-dir artifacts
+```
+
+Search locally:
+
+```bash
+research-papers search "vision transformers for image classification" --k 5
+```
+
+Generate an answer after configuring Groq:
+
+```bash
+research-papers answer "What do the retrieved papers establish?" --k 5
+```
+
+The same commands can be run with:
+
+```bash
+python -m src.cli <command> ...
+```
+
+The answer prompt requires retrieved context and instructs the model not to invent findings. If no API key is configured or no context is returned, the command does not claim a successful answer.
+
+## Tests
+
+Run all tests:
+
+```bash
+python -m pytest
+```
+
+Normal tests use local deterministic fixtures and mocks. They do not require a Hugging Face download or Groq credentials.
+
+## Retrieval evaluation
+
+The implemented metrics are:
+
+- Precision@K
+- Recall@K
+- Mean Reciprocal Rank
+- nDCG@K
+
+Run the metric fixture:
+
+```bash
+python scripts/evaluate_retrieval.py
+```
+
+The fixture in `data/evaluation_queries.json` tests the metric implementation. It is not presented as a real benchmark of retrieval quality.
+
+The separately documented `data/real_retrieval_benchmark.json` contains manual relevance judgments for 3 queries over the actual 14,982-record corpus. Relevance was established by topical fit to the returned title and abstract. Run:
+
+```bash
+python scripts/evaluate_real_retrieval.py
+```
+
+This is a small demonstration benchmark, not a large-scale retrieval accuracy claim.
+
+## Known limitations
+
+- Results are limited to paper titles and abstracts.
+- FAISS uses `IndexFlatIP`; it is exact but the retrieval service rebuilds the index in memory.
+- The general-purpose NER pipeline in the notebook is not a scientific-entity model.
+- Groq answer quality depends on API availability and is only grounded by returned abstracts.
+- The notebook contains repeated setup code and is less modular than `src/`.
+- No UI or PDF ingestion is included.
+- Actual retrieval benchmark numbers are not claimed until the corpus and real relevance judgments are executed.
+
+## Future improvements
+
+- Create a manually judged retrieval benchmark from real corpus results
+- Add source metadata filtering
+- Add answer faithfulness and citation-correctness tests
+- Consolidate notebook imports and calls through `src/`
+- Add retrieval latency measurements
 
 ## Author
 
-Built by Tavishi Jain as a final project during her Data Science internship.
+Built by Tavishi Jain.
