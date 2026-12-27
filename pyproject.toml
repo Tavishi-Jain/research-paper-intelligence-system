@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "research-paper-intelligence-system"
+version = "0.2.0"
+description = "Semantic retrieval and NLP tools for title-and-abstract research papers"
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+  "datasets>=3.0,<4",
+  "faiss-cpu>=1.8,<2",
+  "keybert>=0.8,<1",
+  "langchain>=0.3,<1",
+  "langchain-core>=0.3,<1",
+  "langchain-groq>=0.2,<1",
+  "numpy>=1.26,<3",
+  "pandas>=2.2,<3",
+  "sentence-transformers>=3.3,<4",
+  "transformers>=4.46,<5",
+]
+
+[project.optional-dependencies]
+test = [
+  "pytest>=8.3,<9",
+]
+
+[project.scripts]
+research-papers = "src.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-q"
+

@@ -1,0 +1,39 @@
+{
+  "benchmark_scope": "Small manual relevance judgments for representative results from the real 14,982-record corpus.",
+  "queries": [
+    {
+      "query": "reinforcement learning for robotics",
+      "relevant_paper_ids": [
+        "dfd8e4269e0583b2",
+        "d2c5042cac6b956f",
+        "5c54a461c88ed75f",
+        "c0634a3604d0e69f",
+        "1cd0034839ade132"
+      ]
+    },
+    {
+      "query": "graph neural networks",
+      "relevant_paper_ids": [
+        "52194f047f1e11a8",
+        "3f82ecb2edf94bd6",
+        "a089be8b939a0138",
+        "123409c1b03d730a"
+      ]
+    },
+    {
+      "query": "deep learning medical image analysis",
+      "relevant_paper_ids": [
+        "4d0b2c3aa5a67612",
+        "caac37e97835c32f",
+        "1323c06cf987cf94",
+        "0762e8e2eb3af922",
+        "eea0e942d5db382e"
+      ]
+    }
+  ],
+  "limitations": [
+    "Relevance was judged by topical fit of titles and abstracts, not by independent peer review.",
+    "The corpus contains 14,982 records after cleaning.",
+    "This is a 3-query demonstration benchmark, not a representative large-scale retrieval benchmark."
+  ]
+}

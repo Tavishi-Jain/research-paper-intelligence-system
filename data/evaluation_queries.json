@@ -1,0 +1,17 @@
+{
+  "benchmark_scope": "Small synthetic fixture for testing metric implementations. It is not a benchmark of the Hugging Face corpus.",
+  "queries": [
+    {
+      "query": "vision transformer image classification",
+      "relevant_paper_ids": ["vision_transformer_fixture"]
+    },
+    {
+      "query": "graph neural networks",
+      "relevant_paper_ids": ["graph_network_fixture"]
+    },
+    {
+      "query": "reinforcement learning robotics",
+      "relevant_paper_ids": ["robotics_rl_fixture"]
+    }
+  ]
+}

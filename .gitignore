@@ -1,0 +1,14 @@
+.env
+.venv/
+.venv312/
+venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.py[cod]
+*.npy
+*.faiss
+*.index
+paper_embeddings.npy
+paper_faiss.index
+artifacts/
