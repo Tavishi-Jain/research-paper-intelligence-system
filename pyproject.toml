@@ -19,6 +19,7 @@ dependencies = [
   "pandas>=2.2,<3",
   "python-dotenv>=1.0,<2",
   "sentence-transformers>=3.3,<4",
+  "streamlit>=1.42,<2",
   "transformers>=4.46,<5",
 ]
 
