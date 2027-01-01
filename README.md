@@ -99,6 +99,8 @@ The script reports precision@k, recall@k, and MRR against those candidate labels
 
 No final retrieval-quality result is claimed in this README. Run the evaluation script to produce current exploratory metrics; all results remain provisional until the labels have been checked.
 
+**Observed exploratory run (not final):** the evaluation command with a 15,000-record sample and `k=5` processed 30 queries and returned precision@5 `0.13333333333333333`, recall@5 `0.13333333333333333`, and MRR `0.2611111111111111`. The script marked `metrics_final` as `false`; these values are against unverified candidate labels, not final retrieval-quality results.
+
 ## Limitations
 
 - Retrieval covers titles and abstracts only; it does not ingest PDFs or full text.
