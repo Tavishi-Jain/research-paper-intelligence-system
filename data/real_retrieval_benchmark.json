@@ -1,39 +1,998 @@
 {
-  "benchmark_scope": "Small manual relevance judgments for representative results from the real 14,982-record corpus.",
+  "benchmark_scope": "Exploratory candidate labels from lexical matching against the configured corpus sample; candidate relevance has not been human-verified.",
+  "candidate_generation_method": "Candidate papers are ranked by token overlap, with title matches weighted above abstract matches. This is candidate generation, not relevance judgment.",
+  "label_status": "UNVERIFIED",
+  "corpus_sample_size": 15000,
   "queries": [
     {
+      "query": "vision transformers for image classification",
+      "label_status": "UNVERIFIED",
+      "relevant_paper_ids": [
+        "7b791e054ffb6fa6",
+        "4df249f2faeb0aaa",
+        "b8f811d78e92927a",
+        "7b98bd10854750bf",
+        "1b0f7f891b99dfa2"
+      ],
+      "candidate_papers": [
+        {
+          "paper_id": "7b791e054ffb6fa6",
+          "title": "Augmenting Supervised Neural Networks with Unsupervised Objectives for Large-scale Image Classification"
+        },
+        {
+          "paper_id": "4df249f2faeb0aaa",
+          "title": "Biogeography based Satellite Image Classification"
+        },
+        {
+          "paper_id": "b8f811d78e92927a",
+          "title": "Classification under Data Contamination with Application to Remote Sensing Image Mis-registration"
+        },
+        {
+          "paper_id": "7b98bd10854750bf",
+          "title": "Fusing image representations for classification using support vector machines"
+        },
+        {
+          "paper_id": "1b0f7f891b99dfa2",
+          "title": "Brain tumor MRI image classification with feature selection and extraction using linear discriminant analysis"
+        }
+      ]
+    },
+    {
+      "query": "graph neural networks for node classification",
+      "label_status": "UNVERIFIED",
+      "relevant_paper_ids": [
+        "04c735305ca4fe1f",
+        "e3762b54befbcab5",
+        "3f6f1462bbd43af0",
+        "c9d2770a63865a4a",
+        "da5efa9185b8f065"
+      ],
+      "candidate_papers": [
+        {
+          "paper_id": "04c735305ca4fe1f",
+          "title": "Semi-Supervised Phone Classification using Deep Neural Networks and Stochastic Graph-Based Entropic Regularization"
+        },
+        {
+          "paper_id": "e3762b54befbcab5",
+          "title": "Bootstrapping Graph Convolutional Neural Networks for Autism Spectrum Disorder Classification"
+        },
+        {
+          "paper_id": "3f6f1462bbd43af0",
+          "title": "Neural Graph Machines: Learning Neural Networks Using Graphs"
+        },
+        {
+          "paper_id": "c9d2770a63865a4a",
+          "title": "Dynamic Stacked Generalization for Node Classification on Networks"
+        },
+        {
+          "paper_id": "da5efa9185b8f065",
+          "title": "A Generalization of Convolutional Neural Networks to Graph-Structured Data"
+        }
+      ]
+    },
+    {
       "query": "reinforcement learning for robotics",
+      "label_status": "UNVERIFIED",
       "relevant_paper_ids": [
+        "7e16e376f55d7a02",
+        "86ec85c146bd6e7b",
         "dfd8e4269e0583b2",
-        "d2c5042cac6b956f",
-        "5c54a461c88ed75f",
-        "c0634a3604d0e69f",
-        "1cd0034839ade132"
+        "e4f156131d27d284",
+        "9d1daada18723130"
+      ],
+      "candidate_papers": [
+        {
+          "paper_id": "7e16e376f55d7a02",
+          "title": "A Survey of Deep Network Solutions for Learning Control in Robotics: From Reinforcement to Imitation"
+        },
+        {
+          "paper_id": "86ec85c146bd6e7b",
+          "title": "APRIL: Active Preference-learning based Reinforcement Learning"
+        },
+        {
+          "paper_id": "dfd8e4269e0583b2",
+          "title": "Gaussian Processes for Data-Efficient Learning in Robotics and Control"
+        },
+        {
+          "paper_id": "e4f156131d27d284",
+          "title": "Active exploration in parameterized reinforcement learning"
+        },
+        {
+          "paper_id": "9d1daada18723130",
+          "title": "Navigational Instruction Generation as Inverse Reinforcement Learning with Neural Machine Translation"
+        }
       ]
     },
     {
-      "query": "graph neural networks",
+      "query": "deep learning for medical image analysis",
+      "label_status": "UNVERIFIED",
       "relevant_paper_ids": [
-        "52194f047f1e11a8",
-        "3f82ecb2edf94bd6",
-        "a089be8b939a0138",
-        "123409c1b03d730a"
+        "eb427d7e2cc84f11",
+        "4264bc136fcb736b",
+        "e5974ee8fadfde92",
+        "3b56379bae8d295f",
+        "57bdfa94064abd73"
+      ],
+      "candidate_papers": [
+        {
+          "paper_id": "eb427d7e2cc84f11",
+          "title": "How much data is needed to train a medical image deep learning system to achieve necessary high accuracy?"
+        },
+        {
+          "paper_id": "4264bc136fcb736b",
+          "title": "Deep Learning for Medical Image Segmentation"
+        },
+        {
+          "paper_id": "e5974ee8fadfde92",
+          "title": "PCANet: A Simple Deep Learning Baseline for Image Classification?"
+        },
+        {
+          "paper_id": "3b56379bae8d295f",
+          "title": "Deep Boosting: Joint Feature Selection and Analysis Dictionary Learning in Hierarchy"
+        },
+        {
+          "paper_id": "57bdfa94064abd73",
+          "title": "Tensor-Dictionary Learning with Deep Kruskal-Factor Analysis"
+        }
       ]
     },
     {
-      "query": "deep learning medical image analysis",
+      "query": "large language models instruction tuning",
+      "label_status": "UNVERIFIED",
       "relevant_paper_ids": [
-        "4d0b2c3aa5a67612",
-        "caac37e97835c32f",
-        "1323c06cf987cf94",
-        "0762e8e2eb3af922",
-        "eea0e942d5db382e"
+        "de57f200be26d109",
+        "75e4aba8669c7617",
+        "4caf7c11a61585ab",
+        "35b4b02d774543a6",
+        "d786eec620afceb0"
+      ],
+      "candidate_papers": [
+        {
+          "paper_id": "de57f200be26d109",
+          "title": "BlackOut: Speeding up Recurrent Neural Network Language Models With Very Large Vocabularies"
+        },
+        {
+          "paper_id": "75e4aba8669c7617",
+          "title": "Strategies for Training Large Vocabulary Neural Language Models"
+        },
+        {
+          "paper_id": "4caf7c11a61585ab",
+          "title": "Regularization and nonlinearities for neural language models: when are they needed?"
+        },
+        {
+          "paper_id": "35b4b02d774543a6",
+          "title": "Factorial Hidden Markov Models for Learning Representations of Natural Language"
+        },
+        {
+          "paper_id": "d786eec620afceb0",
+          "title": "Exploring the power of GPU's for training Polyglot language models"
+        }
+      ]
+    },
+    {
+      "query": "contrastive learning for visual representation",
+      "label_status": "UNVERIFIED",
+      "relevant_paper_ids": [
+        "74bfa6d9b13fa5fc",
+        "86daddfd40b1107d",
+        "271a13b4d63a4f78",
+        "1a7cf42e721c7091",
+        "82e25b0109b9ad0d"
+      ],
+      "candidate_papers": [
+        {
+          "paper_id": "74bfa6d9b13fa5fc",
+          "title": "Self-taught learning of a deep invariant representation for visual tracking via temporal slowness principle"
+        },
+        {
+          "paper_id": "86daddfd40b1107d",
+          "title": "Latent Semantic Learning with Structured Sparse Representation for Human Action Recognition"
+        },
+        {
+          "paper_id": "271a13b4d63a4f78",
+          "title": "Fine-Grained Visual Categorization via Multi-stage Metric Learning"
+        },
+        {
+          "paper_id": "1a7cf42e721c7091",
+          "title": "Learning An Invariant Speech Representation"
+        },
+        {
+          "paper_id": "82e25b0109b9ad0d",
+          "title": "Unsupervised learning of clutter-resistant visual representations from natural videos"
+        }
+      ]
+    },
+    {
+      "query": "federated learning for privacy preservation",
+      "label_status": "UNVERIFIED",
+      "relevant_paper_ids": [
+        "3c8d28fc49dcdda5",
+        "a165b7934ff6c19b",
+        "a1558a1c95001e65",
+        "867effe7aa05db1e",
+        "a13cc1e1d662bf3d"
+      ],
+      "candidate_papers": [
+        {
+          "paper_id": "3c8d28fc49dcdda5",
+          "title": "Distributed Autonomous Online Learning: Regrets and Intrinsic Privacy-Preserving Properties"
+        },
+        {
+          "paper_id": "a165b7934ff6c19b",
+          "title": "Stochastic, Distributed and Federated Optimization for Machine Learning"
+        },
+        {
+          "paper_id": "a1558a1c95001e65",
+          "title": "Learning in a Large Function Space: Privacy-Preserving Mechanisms for SVM Learning"
+        },
+        {
+          "paper_id": "867effe7aa05db1e",
+          "title": "A Learning Theory Approach to Non-Interactive Database Privacy"
+        },
+        {
+          "paper_id": "a13cc1e1d662bf3d",
+          "title": "Distributed Learning, Communication Complexity and Privacy"
+        }
+      ]
+    },
+    {
+      "query": "diffusion models for image synthesis",
+      "label_status": "UNVERIFIED",
+      "relevant_paper_ids": [
+        "28b3d8776858b199",
+        "51e98057e7b3e9e5",
+        "21c664da893011e6",
+        "b400b486f03dc19e",
+        "e04606109e479e98"
+      ],
+      "candidate_papers": [
+        {
+          "paper_id": "28b3d8776858b199",
+          "title": "A Formal Methods Approach to Pattern Synthesis in Reaction Diffusion Systems"
+        },
+        {
+          "paper_id": "51e98057e7b3e9e5",
+          "title": "GANs for Biological Image Synthesis"
+        },
+        {
+          "paper_id": "21c664da893011e6",
+          "title": "PixelNN: Example-based Image Synthesis"
+        },
+        {
+          "paper_id": "b400b486f03dc19e",
+          "title": "Web image annotation by diffusion maps manifold learning algorithm"
+        },
+        {
+          "paper_id": "e04606109e479e98",
+          "title": "Exploring Models and Data for Image Question Answering"
+        }
+      ]
+    },
+    {
+      "query": "adversarial robustness in neural networks",
+      "label_status": "UNVERIFIED",
+      "relevant_paper_ids": [
+        "0c453f99a01ab916",
+        "9840d6636f4dd9a4",
+        "0637fb1c0ee22077",
+        "b39354e7f4b46cf1",
+        "12a95f2016aaf955"
+      ],
+      "candidate_papers": [
+        {
+          "paper_id": "0c453f99a01ab916",
+          "title": "Robust Convolutional Neural Networks under Adversarial Noise"
+        },
+        {
+          "paper_id": "9840d6636f4dd9a4",
+          "title": "Adversarial Perturbations Against Deep Neural Networks for Malware Classification"
+        },
+        {
+          "paper_id": "0637fb1c0ee22077",
+          "title": "Using Non-invertible Data Transformations to Build Adversarial-Robust Neural Networks"
+        },
+        {
+          "paper_id": "b39354e7f4b46cf1",
+          "title": "DeepCloak: Masking Deep Neural Network Models for Robustness Against Adversarial Samples"
+        },
+        {
+          "paper_id": "12a95f2016aaf955",
+          "title": "Parseval Networks: Improving Robustness to Adversarial Examples"
+        }
+      ]
+    },
+    {
+      "query": "self-supervised learning for computer vision",
+      "label_status": "UNVERIFIED",
+      "relevant_paper_ids": [
+        "b9935369d03f907e",
+        "7c7263e2790ad2bc",
+        "b4850933299a0026",
+        "62b99521e1e5aaeb",
+        "99563fe33af23958"
+      ],
+      "candidate_papers": [
+        {
+          "paper_id": "b9935369d03f907e",
+          "title": "Combining Self-Supervised Learning and Imitation for Vision-Based Rope Manipulation"
+        },
+        {
+          "paper_id": "7c7263e2790ad2bc",
+          "title": "Multi-view Self-supervised Deep Learning for 6D Pose Estimation in the Amazon Picking Challenge"
+        },
+        {
+          "paper_id": "b4850933299a0026",
+          "title": "Feature Selection with Annealing for Computer Vision and Big Data Learning"
+        },
+        {
+          "paper_id": "62b99521e1e5aaeb",
+          "title": "Look into Person: Self-supervised Structure-sensitive Learning and A New Benchmark for Human Parsing"
+        },
+        {
+          "paper_id": "99563fe33af23958",
+          "title": "Learning Robust Representations for Computer Vision"
+        }
+      ]
+    },
+    {
+      "query": "neural architecture search",
+      "label_status": "UNVERIFIED",
+      "relevant_paper_ids": [
+        "5e9b217fc1272713",
+        "a64df13ce7a10979",
+        "7c443512270aec23",
+        "3539f5be07246061",
+        "b67e21e659468c13"
+      ],
+      "candidate_papers": [
+        {
+          "paper_id": "5e9b217fc1272713",
+          "title": "Accelerating Neural Architecture Search using Performance Prediction"
+        },
+        {
+          "paper_id": "a64df13ce7a10979",
+          "title": "Neural Architecture Search with Reinforcement Learning"
+        },
+        {
+          "paper_id": "7c443512270aec23",
+          "title": "Using Neural Networks for Click Prediction of Sponsored Search"
+        },
+        {
+          "paper_id": "3539f5be07246061",
+          "title": "Efficient Architecture Search by Network Transformation"
+        },
+        {
+          "paper_id": "b67e21e659468c13",
+          "title": "SMASH: One-Shot Model Architecture Search through HyperNetworks"
+        }
+      ]
+    },
+    {
+      "query": "explainable machine learning",
+      "label_status": "UNVERIFIED",
+      "relevant_paper_ids": [
+        "20c03d18cbf64816",
+        "fd5a5cbd6ff29d01",
+        "494d5dc1e82e224e",
+        "364150a29cc6e36b",
+        "92ea8cdaa028dc27"
+      ],
+      "candidate_papers": [
+        {
+          "paper_id": "20c03d18cbf64816",
+          "title": "Faster and better: a machine learning approach to corner detection"
+        },
+        {
+          "paper_id": "fd5a5cbd6ff29d01",
+          "title": "Induction of High-level Behaviors from Problem-solving Traces using Machine Learning Tools"
+        },
+        {
+          "paper_id": "494d5dc1e82e224e",
+          "title": "Introduction to Machine Learning: Class Notes 67577"
+        },
+        {
+          "paper_id": "364150a29cc6e36b",
+          "title": "Considerations upon the Machine Learning Technologies"
+        },
+        {
+          "paper_id": "92ea8cdaa028dc27",
+          "title": "Machine Learning: When and Where the Horses Went Astray?"
+        }
+      ]
+    },
+    {
+      "query": "knowledge graph completion",
+      "label_status": "UNVERIFIED",
+      "relevant_paper_ids": [
+        "cf3a5c38d118ec54",
+        "6b627a4cda1c65cb",
+        "fb64f55f1b093c6f",
+        "a1f45c062272bd62",
+        "dd5b1ee1977371dd"
+      ],
+      "candidate_papers": [
+        {
+          "paper_id": "cf3a5c38d118ec54",
+          "title": "Knowledge Graph Completion via Complex Tensor Factorization"
+        },
+        {
+          "paper_id": "6b627a4cda1c65cb",
+          "title": "Probabilistic Knowledge Graph Construction: Compositional and Incremental Approaches"
+        },
+        {
+          "paper_id": "fb64f55f1b093c6f",
+          "title": "From One Point to A Manifold: Knowledge Graph Embedding For Precise Link Prediction"
+        },
+        {
+          "paper_id": "a1f45c062272bd62",
+          "title": "SSP: Semantic Space Projection for Knowledge Graph Embedding with Text Descriptions"
+        },
+        {
+          "paper_id": "dd5b1ee1977371dd",
+          "title": "KSR: A Semantic Representation of Knowledge Graph within a Novel Unsupervised Paradigm"
+        }
+      ]
+    },
+    {
+      "query": "time series forecasting with deep learning",
+      "label_status": "UNVERIFIED",
+      "relevant_paper_ids": [
+        "8978f94c23dba57b",
+        "984278474c6df2e2",
+        "300027bbabf5b752",
+        "41ca9d62fe620201",
+        "f5a969e2621ab50f"
+      ],
+      "candidate_papers": [
+        {
+          "paper_id": "8978f94c23dba57b",
+          "title": "Online Learning Algorithm for Time Series Forecasting Suitable for Low Cost Wireless Sensor Networks Nodes"
+        },
+        {
+          "paper_id": "984278474c6df2e2",
+          "title": "DeepSense: A Unified Deep Learning Framework for Time-Series Mobile Sensing Data Processing"
+        },
+        {
+          "paper_id": "300027bbabf5b752",
+          "title": "Deep Symbolic Representation Learning for Heterogeneous Time-series Classification"
+        },
+        {
+          "paper_id": "41ca9d62fe620201",
+          "title": "Deep Learning for Time-Series Analysis"
+        },
+        {
+          "paper_id": "f5a969e2621ab50f",
+          "title": "Deep Learning for Real Time Crime Forecasting"
+        }
+      ]
+    },
+    {
+      "query": "few-shot learning for natural language processing",
+      "label_status": "UNVERIFIED",
+      "relevant_paper_ids": [
+        "d6f8371b575e036d",
+        "951d6732b8c82812",
+        "ee634513a01982ba",
+        "35b4b02d774543a6",
+        "cbddc9a19b393c50"
+      ],
+      "candidate_papers": [
+        {
+          "paper_id": "d6f8371b575e036d",
+          "title": "Learning Structural Kernels for Natural Language Processing"
+        },
+        {
+          "paper_id": "951d6732b8c82812",
+          "title": "Natural Language Processing (almost) from Scratch"
+        },
+        {
+          "paper_id": "ee634513a01982ba",
+          "title": "Towards Easier and Faster Sequence Labeling for Natural Language Processing: A Search-based Probabilistic Online Learning Framework (SAPO)"
+        },
+        {
+          "paper_id": "35b4b02d774543a6",
+          "title": "Factorial Hidden Markov Models for Learning Representations of Natural Language"
+        },
+        {
+          "paper_id": "cbddc9a19b393c50",
+          "title": "Semi-supervised Classification for Natural Language Processing"
+        }
+      ]
+    },
+    {
+      "query": "domain adaptation for sentiment analysis",
+      "label_status": "UNVERIFIED",
+      "relevant_paper_ids": [
+        "3859b3e1df8eaccf",
+        "7c8042aa02ba72f4",
+        "8b2bec7cf0f14e88",
+        "47b440ae68bb967e",
+        "8a92d6d76d06db89"
+      ],
+      "candidate_papers": [
+        {
+          "paper_id": "3859b3e1df8eaccf",
+          "title": "Data Selection Strategies for Multi-Domain Sentiment Analysis"
+        },
+        {
+          "paper_id": "7c8042aa02ba72f4",
+          "title": "Robust Image Sentiment Analysis Using Progressively Trained and Domain Transferred Deep Networks"
+        },
+        {
+          "paper_id": "8b2bec7cf0f14e88",
+          "title": "Theoretical Analysis of Domain Adaptation with Optimal Transport"
+        },
+        {
+          "paper_id": "47b440ae68bb967e",
+          "title": "Scatter Component Analysis: A Unified Framework for Domain Adaptation and Domain Generalization"
+        },
+        {
+          "paper_id": "8a92d6d76d06db89",
+          "title": "Gaussian Process Domain Experts for Model Adaptation in Facial Behavior Analysis"
+        }
+      ]
+    },
+    {
+      "query": "graph representation learning",
+      "label_status": "UNVERIFIED",
+      "relevant_paper_ids": [
+        "0af682c6a26b609c",
+        "91fe20c9ff70e25e",
+        "cfb756f787e7d0c1",
+        "0c7295e5a62ecc48",
+        "c053416e745af77d"
+      ],
+      "candidate_papers": [
+        {
+          "paper_id": "0af682c6a26b609c",
+          "title": "Image Representation Learning Using Graph Regularized Auto-Encoders"
+        },
+        {
+          "paper_id": "91fe20c9ff70e25e",
+          "title": "Semi-supervised Data Representation via Affinity Graph Learning"
+        },
+        {
+          "paper_id": "cfb756f787e7d0c1",
+          "title": "OmniGraph: Rich Representation and Graph Kernel Learning"
+        },
+        {
+          "paper_id": "0c7295e5a62ecc48",
+          "title": "A Novel Regularized Principal Graph Learning Framework on Explicit Graph Representation"
+        },
+        {
+          "paper_id": "c053416e745af77d",
+          "title": "GRAM: Graph-based Attention Model for Healthcare Representation Learning"
+        }
+      ]
+    },
+    {
+      "query": "causal discovery with machine learning",
+      "label_status": "UNVERIFIED",
+      "relevant_paper_ids": [
+        "0634cbd7cef577d9",
+        "b3d597c59848b6d0",
+        "ea540c929c5255f0",
+        "53aa0dd0ddbc319d",
+        "5f3c79f7d35cd751"
+      ],
+      "candidate_papers": [
+        {
+          "paper_id": "0634cbd7cef577d9",
+          "title": "Unsupervised Discovery of El Nino Using Causal Feature Learning on Microlevel Climate Data"
+        },
+        {
+          "paper_id": "b3d597c59848b6d0",
+          "title": "Causal Discovery Using Proxy Variables"
+        },
+        {
+          "paper_id": "ea540c929c5255f0",
+          "title": "Kernel-based Conditional Independence Test and Application in Causal Discovery"
+        },
+        {
+          "paper_id": "53aa0dd0ddbc319d",
+          "title": "Invariant Gaussian Process Latent Variable Models and Application in Causal Discovery"
+        },
+        {
+          "paper_id": "5f3c79f7d35cd751",
+          "title": "A Robust Independence Test for Constraint-Based Learning of Causal Structure"
+        }
+      ]
+    },
+    {
+      "query": "uncertainty estimation in deep neural networks",
+      "label_status": "UNVERIFIED",
+      "relevant_paper_ids": [
+        "6dffa2a2eae17068",
+        "a1dfb6cf582cbecf",
+        "40f704e826778e0b",
+        "5604c53a8c635fcc",
+        "a0a8bbc51e9f1fac"
+      ],
+      "candidate_papers": [
+        {
+          "paper_id": "6dffa2a2eae17068",
+          "title": "Robustly representing uncertainty in deep neural networks through sampling"
+        },
+        {
+          "paper_id": "a1dfb6cf582cbecf",
+          "title": "Low-Rank Approximations for Conditional Feedforward Computation in Deep Neural Networks"
+        },
+        {
+          "paper_id": "40f704e826778e0b",
+          "title": "Making Deep Neural Networks Robust to Label Noise: a Loss Correction Approach"
+        },
+        {
+          "paper_id": "5604c53a8c635fcc",
+          "title": "Simple and Scalable Predictive Uncertainty Estimation using Deep Ensembles"
+        },
+        {
+          "paper_id": "a0a8bbc51e9f1fac",
+          "title": "Deep Neural Networks to Enable Real-time Multimessenger Astrophysics"
+        }
+      ]
+    },
+    {
+      "query": "multimodal learning for vision and language",
+      "label_status": "UNVERIFIED",
+      "relevant_paper_ids": [
+        "0eaef4dcb6bfcaed",
+        "f6273ea8cf310f08",
+        "2e7c997961eca31a",
+        "73fbd77f308126eb",
+        "1cb19cc2aea54593"
+      ],
+      "candidate_papers": [
+        {
+          "paper_id": "0eaef4dcb6bfcaed",
+          "title": "Combining Language and Vision with a Multimodal Skip-gram Model"
+        },
+        {
+          "paper_id": "f6273ea8cf310f08",
+          "title": "Unifying Visual-Semantic Embeddings with Multimodal Neural Language Models"
+        },
+        {
+          "paper_id": "2e7c997961eca31a",
+          "title": "Towards Multi-Agent Communication-Based Language Learning"
+        },
+        {
+          "paper_id": "73fbd77f308126eb",
+          "title": "Training an Interactive Humanoid Robot Using Multimodal Deep Reinforcement Learning"
+        },
+        {
+          "paper_id": "1cb19cc2aea54593",
+          "title": "Aligned Image-Word Representations Improve Inductive Transfer Across Vision-Language Tasks"
+        }
+      ]
+    },
+    {
+      "query": "speech recognition with transformer models",
+      "label_status": "UNVERIFIED",
+      "relevant_paper_ids": [
+        "ef774a48d5844ec7",
+        "80c972f503ab6136",
+        "a1f84b520df103c2",
+        "0db5b660290216f7",
+        "3a9eaa77b1ba9265"
+      ],
+      "candidate_papers": [
+        {
+          "paper_id": "ef774a48d5844ec7",
+          "title": "Building DNN Acoustic Models for Large Vocabulary Speech Recognition"
+        },
+        {
+          "paper_id": "80c972f503ab6136",
+          "title": "Fast and Accurate Recurrent Neural Network Acoustic Models for Speech Recognition"
+        },
+        {
+          "paper_id": "a1f84b520df103c2",
+          "title": "EESEN: End-to-End Speech Recognition using Deep RNN Models and WFST-based Decoding"
+        },
+        {
+          "paper_id": "0db5b660290216f7",
+          "title": "Recurrent Models for Auditory Attention in Multi-Microphone Distance Speech Recognition"
+        },
+        {
+          "paper_id": "3a9eaa77b1ba9265",
+          "title": "Model Interpolation with Trans-dimensional Random Field Language Models for Speech Recognition"
+        }
+      ]
+    },
+    {
+      "query": "privacy-preserving machine learning",
+      "label_status": "UNVERIFIED",
+      "relevant_paper_ids": [
+        "576ce5779b8bd1a5",
+        "612b81f0bc6c2fae",
+        "a1558a1c95001e65",
+        "374683061bd8b7bf",
+        "4085d83d04222cbb"
+      ],
+      "candidate_papers": [
+        {
+          "paper_id": "576ce5779b8bd1a5",
+          "title": "Encrypted statistical machine learning: new privacy preserving methods"
+        },
+        {
+          "paper_id": "612b81f0bc6c2fae",
+          "title": "Secure Multi-Party Computation Based Privacy Preserving Extreme Learning Machine Algorithm Over Vertically Distributed Data"
+        },
+        {
+          "paper_id": "a1558a1c95001e65",
+          "title": "Learning in a Large Function Space: Privacy-Preserving Mechanisms for SVM Learning"
+        },
+        {
+          "paper_id": "374683061bd8b7bf",
+          "title": "Differential Privacy and Machine Learning: a Survey and Review"
+        },
+        {
+          "paper_id": "4085d83d04222cbb",
+          "title": "Crowd-ML: A Privacy-Preserving Learning Framework for a Crowd of Smart Devices"
+        }
+      ]
+    },
+    {
+      "query": "continual learning for neural networks",
+      "label_status": "UNVERIFIED",
+      "relevant_paper_ids": [
+        "9e33b4b969a72450",
+        "173f8284c1bda896",
+        "c032ed8009151b6b",
+        "4e4cc2641e0ab831",
+        "a802c609e1b5f340"
+      ],
+      "candidate_papers": [
+        {
+          "paper_id": "9e33b4b969a72450",
+          "title": "An optimized recursive learning algorithm for three-layer feedforward neural networks for mimo nonlinear system identifications"
+        },
+        {
+          "paper_id": "173f8284c1bda896",
+          "title": "Sparse neural networks with large learning diversity"
+        },
+        {
+          "paper_id": "c032ed8009151b6b",
+          "title": "Exact solutions to the nonlinear dynamics of learning in deep linear neural networks"
+        },
+        {
+          "paper_id": "4e4cc2641e0ab831",
+          "title": "Deep Learning in Neural Networks: An Overview"
+        },
+        {
+          "paper_id": "a802c609e1b5f340",
+          "title": "Sequence to Sequence Learning with Neural Networks"
+        }
+      ]
+    },
+    {
+      "query": "protein structure prediction with deep learning",
+      "label_status": "UNVERIFIED",
+      "relevant_paper_ids": [
+        "c50e146b6fbfdba8",
+        "1c2fe18f1b4fa97c",
+        "040b66db270945d3",
+        "10084eb13cb39b99",
+        "2bc7bc8ee4a77732"
+      ],
+      "candidate_papers": [
+        {
+          "paper_id": "c50e146b6fbfdba8",
+          "title": "Deep Supervised and Convolutional Generative Stochastic Network for Protein Secondary Structure Prediction"
+        },
+        {
+          "paper_id": "1c2fe18f1b4fa97c",
+          "title": "Protein secondary structure prediction using deep convolutional neural fields"
+        },
+        {
+          "paper_id": "040b66db270945d3",
+          "title": "MUST-CNN: A Multilayer Shift-and-Stitch Deep Convolutional Architecture for Sequence-based Protein Structure Prediction"
+        },
+        {
+          "paper_id": "10084eb13cb39b99",
+          "title": "Accurate De Novo Prediction of Protein Contact Map by Ultra-Deep Learning Model"
+        },
+        {
+          "paper_id": "2bc7bc8ee4a77732",
+          "title": "Protein Secondary Structure Prediction Using Deep Multi-scale Convolutional Neural Networks and Next-Step Conditioning"
+        }
+      ]
+    },
+    {
+      "query": "efficient transformer inference",
+      "label_status": "UNVERIFIED",
+      "relevant_paper_ids": [
+        "46020c69572dee79",
+        "f68746862217c56b",
+        "c71aa484734f4730",
+        "66ad4dadbf5f9dc3",
+        "33320c7858c0ee85"
+      ],
+      "candidate_papers": [
+        {
+          "paper_id": "46020c69572dee79",
+          "title": "Variational Inference in Non-negative Factorial Hidden Markov Models for Efficient Audio Source Separation"
+        },
+        {
+          "paper_id": "f68746862217c56b",
+          "title": "Efficient Inference in Fully Connected CRFs with Gaussian Edge Potentials"
+        },
+        {
+          "paper_id": "c71aa484734f4730",
+          "title": "Riffled Independence for Efficient Inference with Partial Rankings"
+        },
+        {
+          "paper_id": "66ad4dadbf5f9dc3",
+          "title": "Efficient Semidefinite Branch-and-Cut for MAP-MRF Inference"
+        },
+        {
+          "paper_id": "33320c7858c0ee85",
+          "title": "Efficient SDP Inference for Fully-connected CRFs Based on Low-rank Decomposition"
+        }
+      ]
+    },
+    {
+      "query": "fairness in machine learning",
+      "label_status": "UNVERIFIED",
+      "relevant_paper_ids": [
+        "c0bf8e98487e584b",
+        "5ea24ff6cc7960b6",
+        "87c66fed4e4ef55e",
+        "326fe55b69fb06ba",
+        "8c90fc632f19891a"
+      ],
+      "candidate_papers": [
+        {
+          "paper_id": "c0bf8e98487e584b",
+          "title": "Fairness-aware machine learning: a perspective"
+        },
+        {
+          "paper_id": "5ea24ff6cc7960b6",
+          "title": "Learning to Succeed while Teaching to Fail: Privacy in Closed Machine Learning Systems"
+        },
+        {
+          "paper_id": "87c66fed4e4ef55e",
+          "title": "Logics and practices of transparency and opacity in real-world applications of public sector machine learning"
+        },
+        {
+          "paper_id": "326fe55b69fb06ba",
+          "title": "Decoupled classifiers for fair and efficient machine learning"
+        },
+        {
+          "paper_id": "8c90fc632f19891a",
+          "title": "Ease.ml: Towards Multi-tenant Resource Sharing for Machine Learning Workloads"
+        }
+      ]
+    },
+    {
+      "query": "recommendation systems using graph neural networks",
+      "label_status": "UNVERIFIED",
+      "relevant_paper_ids": [
+        "aaa041ac54991837",
+        "3f6f1462bbd43af0",
+        "04c735305ca4fe1f",
+        "f3143d0b4bc37882",
+        "797e16864b4891ce"
+      ],
+      "candidate_papers": [
+        {
+          "paper_id": "aaa041ac54991837",
+          "title": "Scalable Out-of-Sample Extension of Graph Embeddings Using Deep Neural Networks"
+        },
+        {
+          "paper_id": "3f6f1462bbd43af0",
+          "title": "Neural Graph Machines: Learning Neural Networks Using Graphs"
+        },
+        {
+          "paper_id": "04c735305ca4fe1f",
+          "title": "Semi-Supervised Phone Classification using Deep Neural Networks and Stochastic Graph-Based Entropic Regularization"
+        },
+        {
+          "paper_id": "f3143d0b4bc37882",
+          "title": "Geometric Matrix Completion with Recurrent Multi-Graph Neural Networks"
+        },
+        {
+          "paper_id": "797e16864b4891ce",
+          "title": "Learning linearly separable features for speech recognition using convolutional neural networks"
+        }
+      ]
+    },
+    {
+      "query": "active learning for data annotation",
+      "label_status": "UNVERIFIED",
+      "relevant_paper_ids": [
+        "c91d45611e1cbabb",
+        "dcc0cc6cefc98c63",
+        "6e914f80cee55319",
+        "0502e8ccdc8ddd56",
+        "49f839f70a11e221"
+      ],
+      "candidate_papers": [
+        {
+          "paper_id": "c91d45611e1cbabb",
+          "title": "An Active Learning Approach for Jointly Estimating Worker Performance and Annotation Reliability with Crowdsourced Data"
+        },
+        {
+          "paper_id": "dcc0cc6cefc98c63",
+          "title": "An Active Learning Based Approach For Effective Video Annotation And Retrieval"
+        },
+        {
+          "paper_id": "6e914f80cee55319",
+          "title": "Low-Cost Learning via Active Data Procurement"
+        },
+        {
+          "paper_id": "0502e8ccdc8ddd56",
+          "title": "Active Learning from Positive and Unlabeled Data"
+        },
+        {
+          "paper_id": "49f839f70a11e221",
+          "title": "Confidence Decision Trees via Online and Active Learning for Streaming (BIG) Data"
+        }
+      ]
+    },
+    {
+      "query": "neural machine translation",
+      "label_status": "UNVERIFIED",
+      "relevant_paper_ids": [
+        "9b97675fb3cc118c",
+        "054538ddb3faab88",
+        "9221051bede4144b",
+        "e6e5f23a4adebb2e",
+        "c328ccdc75102637"
+      ],
+      "candidate_papers": [
+        {
+          "paper_id": "9b97675fb3cc118c",
+          "title": "Neural Machine Translation by Jointly Learning to Align and Translate"
+        },
+        {
+          "paper_id": "054538ddb3faab88",
+          "title": "Overcoming the Curse of Sentence Length for Neural Machine Translation using Automatic Segmentation"
+        },
+        {
+          "paper_id": "9221051bede4144b",
+          "title": "Addressing the Rare Word Problem in Neural Machine Translation"
+        },
+        {
+          "paper_id": "e6e5f23a4adebb2e",
+          "title": "Character-based Neural Machine Translation"
+        },
+        {
+          "paper_id": "c328ccdc75102637",
+          "title": "A Character-Level Decoder without Explicit Segmentation for Neural Machine Translation"
+        }
+      ]
+    },
+    {
+      "query": "object detection in autonomous driving",
+      "label_status": "UNVERIFIED",
+      "relevant_paper_ids": [
+        "f029e545c9c71384",
+        "5b02d37cca1a8845",
+        "e0b5488edc693433",
+        "b79fa5c9b4754422",
+        "fc0b0ea52a314cb5"
+      ],
+      "candidate_papers": [
+        {
+          "paper_id": "f029e545c9c71384",
+          "title": "Self-Learning Camera: Autonomous Adaptation of Object Detectors to Unlabeled Video Streams"
+        },
+        {
+          "paper_id": "5b02d37cca1a8845",
+          "title": "Choosing Smartly: Adaptive Multimodal Fusion for Object Detection in Changing Environments"
+        },
+        {
+          "paper_id": "e0b5488edc693433",
+          "title": "Deep learning for class-generic object detection"
+        },
+        {
+          "paper_id": "b79fa5c9b4754422",
+          "title": "Convolutional Neural Networks for joint object detection and pose estimation: A comparative study"
+        },
+        {
+          "paper_id": "fc0b0ea52a314cb5",
+          "title": "Object detection via a multi-region & semantic segmentation-aware CNN model"
+        }
       ]
     }
-  ],
-  "limitations": [
-    "Relevance was judged by topical fit of titles and abstracts, not by independent peer review.",
-    "The corpus contains 14,982 records after cleaning.",
-    "This is a 3-query demonstration benchmark, not a representative large-scale retrieval benchmark."
   ]
 }
