@@ -1,5 +1,11 @@
 from dataclasses import dataclass
 import os
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+
+ENV_FILE = Path(__file__).resolve().parents[1] / ".env"
 
 
 @dataclass(frozen=True)
@@ -14,6 +20,7 @@ class Settings:
 
     @classmethod
     def from_env(cls) -> "Settings":
+        load_dotenv(ENV_FILE, override=False)
         retries = int(os.getenv("GROQ_MAX_RETRIES", "2"))
         timeout = float(os.getenv("GROQ_TIMEOUT_SECONDS", "30"))
         if retries < 0:
