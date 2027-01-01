@@ -17,13 +17,19 @@ dependencies = [
   "langchain-groq>=0.2,<1",
   "numpy>=1.26,<3",
   "pandas>=2.2,<3",
+  "python-dotenv>=1.0,<2",
   "sentence-transformers>=3.3,<4",
+  "streamlit>=1.42,<2",
   "transformers>=4.46,<5",
 ]
 
 [project.optional-dependencies]
 test = [
   "pytest>=8.3,<9",
+]
+notebook = [
+  "ipykernel>=6.29,<7",
+  "nbclient>=0.10,<1",
 ]
 
 [project.scripts]
