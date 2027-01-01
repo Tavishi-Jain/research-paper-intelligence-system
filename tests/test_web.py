@@ -80,7 +80,8 @@ def test_streamlit_ui_shows_search_and_disables_llm_without_key(monkeypatch):
     monkeypatch.delenv("GROQ_API_KEY", raising=False)
     monkeypatch.setattr("src.config.ENV_FILE", Path("missing-test-env"))
 
-    app = AppTest.from_file("app.py").run()
+    app_path = Path(__file__).resolve().parents[1] / "app.py"
+    app = AppTest.from_file(app_path).run()
 
     assert not app.exception
     assert app.text_input[0].label == "Research query"
