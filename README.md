@@ -4,6 +4,8 @@
 
 Finding relevant machine-learning research papers across a large corpus can be difficult. This project searches paper titles and abstracts in the public `CShorten/ML-ArXiv-Papers` dataset using a semantic FAISS index, with a Streamlit interface and command-line search. It does not retrieve or analyze full paper PDFs.
 
+[Project report](docs/PROJECT_REPORT.md) summarizes the implementation, evidence, limitations, and next steps.
+
 ## Features
 
 - Cleans and deduplicates corpus records and derives stable paper IDs.
