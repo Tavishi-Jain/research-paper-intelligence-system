@@ -60,6 +60,7 @@ def build_candidate_benchmark(
     documents: list[dict[str, object]],
     candidate_count: int = 5,
     corpus_sample_size: int | None = None,
+    dataset_name: str | None = None,
 ) -> dict[str, object]:
     queries = []
     for query in QUERIES:
@@ -91,6 +92,7 @@ def build_candidate_benchmark(
             "Exploratory candidate labels from lexical matching against the configured "
             "corpus sample; candidate relevance has not been human-verified."
         ),
+        "dataset_name": dataset_name,
         "candidate_generation_method": (
             "Candidate papers are ranked by token overlap, with title matches weighted "
             "above abstract matches. This is candidate generation, not relevance judgment."
@@ -125,6 +127,7 @@ def main() -> None:
     benchmark = build_candidate_benchmark(
         documents,
         corpus_sample_size=args.sample_size,
+        dataset_name=settings.dataset_name,
     )
     output_path = Path(args.output)
     output_path.parent.mkdir(parents=True, exist_ok=True)

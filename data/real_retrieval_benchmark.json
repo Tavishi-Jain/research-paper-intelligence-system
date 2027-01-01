@@ -1,6 +1,7 @@
 {
   "benchmark_scope": "Exploratory candidate labels from lexical matching against the configured corpus sample; candidate relevance has not been human-verified.",
   "candidate_generation_method": "Candidate papers are ranked by token overlap, with title matches weighted above abstract matches. This is candidate generation, not relevance judgment.",
+  "dataset_name": "CShorten/ML-ArXiv-Papers",
   "label_status": "UNVERIFIED",
   "corpus_sample_size": 15000,
   "queries": [

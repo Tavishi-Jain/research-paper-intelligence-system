@@ -89,6 +89,7 @@ def main() -> None:
             "mrr": metrics["mrr"],
         },
         "query_count": len(ranked_results),
+        "dataset_name": benchmark["dataset_name"],
         "benchmark_scope": benchmark["benchmark_scope"],
         "candidate_generation_method": benchmark["candidate_generation_method"],
     }, indent=2))
